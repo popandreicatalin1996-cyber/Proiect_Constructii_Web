@@ -1,0 +1,67 @@
+﻿@page
+@model Proiect_Devize_Web.Pages.Estimates.EditModel
+
+@{
+    ViewData["Title"] = "Editare Deviz";
+}
+
+<h1>Editare Antet Proiect</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Estimate.ID" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Estimate.EstimateNumber" class="control-label fw-bold"></label>
+                <input asp-for="Estimate.EstimateNumber" class="form-control" />
+                <span asp-validation-for="Estimate.EstimateNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Estimate.ProjectName" class="control-label fw-bold"></label>
+                <input asp-for="Estimate.ProjectName" class="form-control" />
+                <span asp-validation-for="Estimate.ProjectName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Estimate.DateIssued" class="control-label fw-bold"></label>
+                <input asp-for="Estimate.DateIssued" class="form-control" />
+                <span asp-validation-for="Estimate.DateIssued" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Estimate.ClientID" class="control-label fw-bold">Client</label>
+                <select asp-for="Estimate.ClientID" class="form-control" asp-items="ViewBag.ClientID">
+                    <option value="">-- Selectează Client --</option>
+                </select>
+                <span asp-validation-for="Estimate.ClientID" class="text-danger"></span>
+                <small class="text-muted">Poți muta proiectul pe alt client selectându-l din listă.</small>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Estimate.Status" class="control-label fw-bold">Status</label>
+                <select asp-for="Estimate.Status" class="form-control">
+                    <option value="Draft">Draft</option>
+                    <option value="Trimis Client">Trimis Client</option>
+                    <option value="Acceptat">Acceptat</option>
+                    <option value="In Lucru">In Lucru</option>
+                    <option value="Finalizat">Finalizat</option>
+                </select>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Salvează Modificările" class="btn btn-primary" />
+                <a asp-page="./Index" class="btn btn-secondary">Înapoi</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,40 @@
+﻿@page
+@model Proiect_Devize_Web.Pages.EstimateLines.IndexModel
+
+@{
+    ViewData["Title"] = "Calcul Detaliat Devize";
+}
+
+<h1 class="text-primary">Materiale per Proiect</h1>
+
+
+<table class="table table-hover border">
+    <thead class="table-dark">
+        <tr>
+            <th>Proiect (Deviz)</th>
+            <th>Material</th>
+            <th class="text-center">Preț Unitar</th>
+            <th class="text-center">Cantitate</th>
+            <th class="text-end">Total Linie</th>
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.EstimateLine)
+        {
+            <tr>
+                <td><strong>@item.Estimate?.ProjectName</strong></td>
+                <td>@item.Material?.Name</td>
+                <td class="text-center">@item.Material?.Price Lei</td>
+                <td class="text-center">@item.Quantity</td>
+                <td class="text-end fw-bold text-success">
+                    @(item.Quantity * (item.Material?.Price ?? 0)) Lei
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.ID" class="btn btn-sm btn-outline-warning">Edit</a>
+                    <a asp-page="./Delete" asp-route-id="@item.ID" class="btn btn-sm btn-outline-danger">Șterge</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

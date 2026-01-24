@@ -1,0 +1,102 @@
+﻿@page
+@model Proiect_Devize_Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "Dashboard Avansat";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-5 fw-bold text-primary">Panou de Control</h1>
+    <p class="lead text-muted">Statistici detaliate despre proiecte și materiale.</p>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-info">
+            <div class="card-header bg-info text-white fw-bold">
+                <i class="bi bi-pie-chart-fill"></i> Situație Proiecte
+            </div>
+            <ul class="list-group list-group-flush">
+                @foreach (var item in Model.ProjectsPerStatus)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        @(string.IsNullOrEmpty(item.StatusName) ? "Nedefinit" : item.StatusName)
+                        <span class="badge bg-primary rounded-pill">@item.Count</span>
+                    </li>
+                }
+                @if (!Model.ProjectsPerStatus.Any())
+                {
+                    <li class="list-group-item text-muted">Nu există date.</li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-warning">
+            <div class="card-header bg-warning text-dark fw-bold">
+                <i class="bi bi-trophy-fill"></i> Clientul Anului
+            </div>
+            <div class="card-body text-center d-flex flex-column justify-content-center">
+                <h5 class="card-title text-muted mb-3">Cea mai mare valoare (Finalizate)</h5>
+
+                <h2 class="display-6 text-dark fw-bold">@Model.TopClientName</h2>
+
+                <p class="card-text mt-2">
+                    <span class="badge bg-success fs-5">
+                        Total: @Model.TopClientValue.ToString("N2") RON
+                    </span>
+                </p>
+
+                @if (Model.TopClientValue == 0)
+                {
+                    <small class="text-muted">(Nu există proiecte finalizate)</small>
+                }
+            </div>
+        </div>
+    </div>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-success">
+                <div class="card-header bg-success text-white fw-bold">
+                    <i class="bi bi-bricks"></i> Top Materiale Utilizate
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-striped mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Material</th>
+                                <th>U.M.</th>
+                                <th class="text-end">Cantitate Totală</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var mat in Model.TopMaterials)
+                            {
+                                <tr>
+                                    <td>@mat.MaterialName</td>
+
+                                    <td class="text-muted small">@mat.Unit</td>
+
+                                    <td class="text-end fw-bold">@mat.TotalQuantity.ToString("N0")</td>
+                                </tr>
+                            }
+                            @if (!Model.TopMaterials.Any())
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted p-3">Nu există date suficiente.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer text-muted small">
+                    *Exclude categoria "Servicii"
+                </div>
+            </div>
+        </div>
+    }
+
+</div>

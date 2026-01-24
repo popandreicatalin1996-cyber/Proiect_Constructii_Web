@@ -1,0 +1,41 @@
+﻿@page
+@model Proiect_Devize_Web.Pages.Materials.IndexModel
+
+@{
+    ViewData["Title"] = "Nomenclator Materiale";
+}
+
+<h1>Nomenclator Materiale</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-success">Adaugă Material Nou</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Denumire</th>
+            <th>Unitate</th>
+            <th>Preț Unitar</th>
+            <th>Categorie</th>
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Material)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Unit)</td>
+                <td>@Html.DisplayFor(modelItem => item.Price)</td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Category.CategoryName)
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.ID" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <a asp-page="./Details" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info">Detalii</a>
+                    <a asp-page="./Delete" asp-route-id="@item.ID" class="btn btn-sm btn-outline-danger">Șterge</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

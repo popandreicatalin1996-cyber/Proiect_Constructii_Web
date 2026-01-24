@@ -1,0 +1,56 @@
+﻿@page
+@model Proiect_Devize_Web.Pages.Estimates.CreateModel
+
+@{
+    ViewData["Title"] = "Proiect Nou";
+}
+
+<h1>Creează Proiect (Deviz)</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Estimate.EstimateNumber" class="control-label fw-bold"></label>
+                <input asp-for="Estimate.EstimateNumber" class="form-control" />
+                <span asp-validation-for="Estimate.EstimateNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Estimate.ProjectName" class="control-label fw-bold"></label>
+                <input asp-for="Estimate.ProjectName" class="form-control" placeholder="ex: Renovare Apartament 2 Camere" />
+                <span asp-validation-for="Estimate.ProjectName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Estimate.ClientID" class="control-label fw-bold">Selectează Client</label>
+                <select asp-for="Estimate.ClientID" class="form-control" asp-items="ViewBag.ClientID">
+                    <option value="">-- Alege un client --</option>
+                </select>
+                <span class="text-muted small">Nu găsești clientul? <a asp-page="/Clients/Create" target="_blank">Adaugă unul nou</a></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Estimate.DateIssued" class="control-label fw-bold"></label>
+                <input asp-for="Estimate.DateIssued" class="form-control" />
+                <span asp-validation-for="Estimate.DateIssued" class="text-danger"></span>
+            </div>
+
+            <input type="hidden" asp-for="Estimate.Status" />
+
+            <div class="form-group mt-4">
+                <input type="submit" value="Creează Proiectul" class="btn btn-primary" />
+                <a asp-page="Index" class="btn btn-secondary">Înapoi</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

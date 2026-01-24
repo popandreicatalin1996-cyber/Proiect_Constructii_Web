@@ -1,0 +1,93 @@
+﻿@page
+@model Proiect_Devize_Web.Pages.Estimates.IndexModel
+
+@{
+    ViewData["Title"] = "Lista Proiecte";
+}
+
+<h1>Proiecte (Devize)</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Adaugă Proiect Nou</a>
+</p>
+
+<div class="card p-3 mb-4 bg-light border-0 shadow-sm">
+    <form method="get" class="row g-3 align-items-end">
+
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Caută Proiect:</label>
+            <input type="text" name="SearchString" value="@Model.SearchString" class="form-control" placeholder="Nume proiect..." />
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Filtrează după Client:</label>
+
+            <select asp-for="SelectedClientID" asp-items="Model.ClientList" class="form-select">
+                <option value="">-- Toți Clienții --</option>
+            </select>
+
+        </div>
+
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary me-2">
+                <i class="bi bi-search"></i> Filtrează
+            </button>
+            <a asp-page="./Index" class="btn btn-outline-secondary">Resetare</a>
+        </div>
+    </form>
+</div>
+
+<table class="table table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Estimate[0].EstimateNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Estimate[0].ProjectName)</th>
+            <th>@Html.DisplayNameFor(model => model.Estimate[0].Client)</th>
+            <th>@Html.DisplayNameFor(model => model.Estimate[0].DateIssued)</th>
+
+            <th class="text-end">Valoare Totală</th>
+
+            <th>@Html.DisplayNameFor(model => model.Estimate[0].Status)</th>
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Estimate)
+        {
+            // CALCULAM VALOAREA TOTALA PER PROIECT
+            // Suma (Cantitate * Pret Material) pentru fiecare linie din deviz
+            decimal valoareTotala = item.EstimateLines.Sum(el => el.Quantity * el.Material.Price);
+
+            <tr>
+                <td class="fw-bold">@Html.DisplayFor(modelItem => item.EstimateNumber)</td>
+                <td>@Html.DisplayFor(modelItem => item.ProjectName)</td>
+                <td>
+                    @if (item.Client != null)
+                    {
+                        <a asp-page="/Clients/Details" asp-route-id="@item.ClientID" class="text-decoration-none">
+                            @item.Client.FullName
+                        </a>
+                    }
+                </td>
+                <td>@Html.DisplayFor(modelItem => item.DateIssued)</td>
+
+                <td class="text-end fw-bold text-success">
+                    @valoareTotala.ToString("N2") RON
+                </td>
+
+                <td>
+                    <span class="badge @(item.Status == "Finalizat" ? "bg-success" : "bg-warning text-dark")">
+                        @Html.DisplayFor(modelItem => item.Status)
+                    </span>
+                </td>
+                <td>
+                    <div class="btn-group btn-group-sm">
+                        <a asp-page="./Edit" asp-route-id="@item.ID" class="btn btn-outline-primary">Edit</a>
+                        <a asp-page="./Details" asp-route-id="@item.ID" class="btn btn-outline-info">Detalii</a>
+                        <a asp-page="./Delete" asp-route-id="@item.ID" class="btn btn-outline-danger">Șterge</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

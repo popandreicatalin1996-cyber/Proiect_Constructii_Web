@@ -1,0 +1,37 @@
+﻿@page
+@model Proiect_Devize_Web.Pages.EstimateLines.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>EstimateLine</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.EstimateLine.Quantity)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.EstimateLine.Quantity)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.EstimateLine.Estimate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.EstimateLine.Estimate.ID)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.EstimateLine.Material)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.EstimateLine.Material.ID)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.EstimateLine.ID">Edit</a> |
+    <a asp-page="./Index">Back to List</a>
+</div>

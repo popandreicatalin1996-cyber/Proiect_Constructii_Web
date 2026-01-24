@@ -1,0 +1,40 @@
+﻿@page
+@model Proiect_Devize_Web.Pages.EstimateLines.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>EstimateLine</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.EstimateLine.Quantity)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.EstimateLine.Quantity)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.EstimateLine.Estimate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.EstimateLine.Estimate.ID)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.EstimateLine.Material)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.EstimateLine.Material.ID)
+        </dd>
+    </dl>
+    
+    <form method="post">
+        <input type="hidden" asp-for="EstimateLine.ID" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-page="./Index">Back to List</a>
+    </form>
+</div>

@@ -1,0 +1,49 @@
+﻿@page
+@model Proiect_Devize_Web.Pages.Materials.CreateModel
+
+@{
+    ViewData["Title"] = "Adăugare Material";
+}
+
+<h1>Adăugare Material Nou</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Material.Name" class="control-label">Denumire Material</label>
+                <input asp-for="Material.Name" class="form-control" />
+                <span asp-validation-for="Material.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Material.Unit" class="control-label">Unitate Masura</label>
+                <input asp-for="Material.Unit" class="form-control" />
+                <span asp-validation-for="Material.Unit" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Material.Price" class="control-label">Preț Unitar</label>
+                <input asp-for="Material.Price" class="form-control" />
+                <span asp-validation-for="Material.Price" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Material.CategoryID" class="control-label">Categorie</label>
+                <select asp-for="Material.CategoryID" class="form-control" asp-items="ViewBag.CategoryID">
+                    <option value="">-- Selectează o Categorie --</option>
+                </select>
+                <span asp-validation-for="Material.CategoryID" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-3">
+                <input type="submit" value="Salvează" class="btn btn-primary" />
+                <a asp-page="Index" class="btn btn-secondary">Înapoi la listă</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
