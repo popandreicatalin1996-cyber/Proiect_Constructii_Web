@@ -11,6 +11,7 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizeFolder("/Materials", "AdminPolicy"); 
     options.Conventions.AuthorizeFolder("/Categories", "AdminPolicy");
     options.Conventions.AuthorizeFolder("/EstimateLines", "AdminPolicy");
+    options.Conventions.AuthorizeFolder("/Settings", "AdminPolicy");
 });
 
 // 2. Conectare Baza de Date

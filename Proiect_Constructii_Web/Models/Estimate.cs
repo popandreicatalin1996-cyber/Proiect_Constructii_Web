@@ -27,6 +27,6 @@ namespace Proiect_Devize_Web.Models
         public int? ClientID { get; set; } //one to many in relatie cu Client
         //3. Navigare + relație One-To-Many
         public Client? Client { get; set; } 
-        public ICollection<EstimateLine>? EstimateLines { get; set; }
+        public ICollection<EstimateLine>? EstimateLines { get; set; } // un deviz poate avea mai multe linii de deviz   
     }
 }

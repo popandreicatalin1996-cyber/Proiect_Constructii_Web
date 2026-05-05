@@ -31,6 +31,12 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-page="/Estimates/Index">Devize</a>
                         </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Settings/Edit">Setări</a>
+                            </li>
+                        }
                         <li class="nav-item">
                             <a class="nav-link text-primary fw-bold" asp-area="" asp-page="/EstimateLines/Index">Materiale/Deviz</a>
                         </li>

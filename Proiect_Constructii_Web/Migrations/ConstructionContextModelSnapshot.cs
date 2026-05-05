@@ -67,6 +67,53 @@ namespace Proiect_Devize_Web.Migrations
                     b.ToTable("Client");
                 });
 
+            modelBuilder.Entity("Proiect_Devize_Web.Models.CompanySettings", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("CompanyAddress")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CompanyCUI")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CompanyEmail")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CompanyName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CompanyPhone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("DefaultVAT")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("DepotAddress")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<double?>("DepotLatitude")
+                        .HasColumnType("float");
+
+                    b.Property<double?>("DepotLongitude")
+                        .HasColumnType("float");
+
+                    b.Property<string>("LogoPath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("TransportRatePerKm")
+                        .HasColumnType("decimal(6,2)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("CompanySettings");
+                });
+
             modelBuilder.Entity("Proiect_Devize_Web.Models.Estimate", b =>
                 {
                     b.Property<int>("ID")

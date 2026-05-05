@@ -14,5 +14,7 @@ namespace Proiect_Devize_Web.Data
         public DbSet<Material> Material { get; set; }
         public DbSet<Category> Category { get; set; }
         public DbSet<Estimate> Estimate { get; set; }
-        public DbSet<EstimateLine> EstimateLine { get; set; } 
+        public DbSet<EstimateLine> EstimateLine { get; set; }
+        public DbSet<CompanySettings> CompanySettings { get; set; }
+    }
 }
