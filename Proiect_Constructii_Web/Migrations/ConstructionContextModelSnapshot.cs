@@ -47,8 +47,13 @@ namespace Proiect_Devize_Web.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
+                    b.Property<string>("CompanyAddress")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CompanyName")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Email")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FirstName")
@@ -58,9 +63,14 @@ namespace Proiect_Devize_Web.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Phone")
-                        .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("VATNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("VATStatus")
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ID");
 

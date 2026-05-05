@@ -2,47 +2,155 @@
 @model Proiect_Devize_Web.Pages.Clients.CreateModel
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Client Nou";
 }
 
-<h1>Cilent</h1>
+<h1>Client Nou</h1>
 
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="Client.FirstName" class="control-label"></label>
-                <input asp-for="Client.FirstName" class="form-control" />
-                <span asp-validation-for="Client.FirstName" class="text-danger"></span>
+<div id="vat-success" class="alert alert-success alert-dismissible fade show d-none" role="alert">
+    <span id="vat-success-msg"></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+
+<div id="vat-error" class="alert alert-danger alert-dismissible fade show d-none" role="alert">
+    <span id="vat-error-msg"></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+
+<form method="post" novalidate>
+    <div class="row">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white fw-bold">
+                    Date Personale
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label asp-for="Client.FirstName" class="form-label"></label>
+                        <input asp-for="Client.FirstName" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Client.LastName" class="form-label"></label>
+                        <input asp-for="Client.LastName" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Client.Email" class="form-label"></label>
+                        <input asp-for="Client.Email" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Client.Phone" class="form-label"></label>
+                        <input asp-for="Client.Phone" class="form-control" />
+                    </div>
+                </div>
             </div>
-            <div class="form-group">
-                <label asp-for="Client.LastName" class="control-label"></label>
-                <input asp-for="Client.LastName" class="form-control" />
-                <span asp-validation-for="Client.LastName" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-warning text-dark fw-bold">
+                    Date Firmă (opțional)
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Cod TVA European</label>
+                        <div class="input-group">
+                            <input class="form-control" placeholder="ex: RO12345678" id="vatInput" />
+                            <button type="button" class="btn btn-warning" onclick="verificaTVA()">
+                                Verifică
+                            </button>
+                        </div>
+                        <small class="text-muted">Introdu codul TVA european și apasă Verifică</small>
+                    </div>
+
+                    <div id="vat-badge" class="mb-2 d-none">
+                        <span id="vat-badge-text" class="badge fs-6"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Nume Firmă</label>
+                        <input name="Client.CompanyName" class="form-control" id="companyName" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Adresă Firmă</label>
+                        <input name="Client.CompanyAddress" class="form-control" id="companyAddress" />
+                    </div>
+
+                    <input type="hidden" name="Client.VATStatus" id="vatStatus" />
+                    <input type="hidden" name="Client.VATNumber" id="vatNumberHidden" />
+                </div>
             </div>
-            <div class="form-group">
-                <label asp-for="Client.Email" class="control-label"></label>
-                <input asp-for="Client.Email" class="form-control" />
-                <span asp-validation-for="Client.Email" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Client.Phone" class="control-label"></label>
-                <input asp-for="Client.Phone" class="form-control" />
-                <span asp-validation-for="Client.Phone" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+        </div>
     </div>
-</div>
 
-<div>
-    <a asp-page="Index">Back to List</a>
-</div>
+    <div class="mt-2">
+        <button type="submit" class="btn btn-primary px-4">Salvează Client</button>
+        <a asp-page="./Index" class="btn btn-outline-secondary ms-2">Anulează</a>
+    </div>
+</form>
+
+<script>
+    async function verificaTVA() {
+        var vat = document.getElementById('vatInput').value.trim().toUpperCase();
+
+        if (vat.length < 3) {
+            showError('Codul TVA trebuie să înceapă cu codul țării (ex: RO12345678).');
+            return;
+        }
+
+        var countryCode = vat.substring(0, 2);
+        var number = vat.substring(2);
+
+        try {
+            var response = await fetch('/ViesCheck?countryCode=' + countryCode + '&vatNumber=' + number);
+            var data = await response.json();
+
+            if (data.isValid) {
+                document.getElementById('companyName').value = data.companyName || '';
+                document.getElementById('companyAddress').value = data.companyAddress || '';
+                document.getElementById('vatStatus').value = 'Valid';
+                document.getElementById('vatNumberHidden').value = vat;
+
+                var badge = document.getElementById('vat-badge');
+                var badgeText = document.getElementById('vat-badge-text');
+                badge.classList.remove('d-none');
+                badgeText.className = 'badge fs-6 bg-success';
+                badgeText.textContent = 'TVA: Valid';
+
+                showSuccess('Cod TVA valid! Datele firmei au fost completate automat.');
+            } else {
+                document.getElementById('vatStatus').value = 'Invalid';
+                document.getElementById('vatNumberHidden').value = vat;
+
+                var badge = document.getElementById('vat-badge');
+                var badgeText = document.getElementById('vat-badge-text');
+                badge.classList.remove('d-none');
+                badgeText.className = 'badge fs-6 bg-danger';
+                badgeText.textContent = 'TVA: Invalid';
+
+                showError('Codul TVA nu este valid sau nu este activ.');
+            }
+        } catch (e) {
+            showError('Eroare la conectarea cu serviciul VIES.');
+        }
+    }
+
+    function showSuccess(msg) {
+        document.getElementById('vat-success-msg').textContent = msg;
+        document.getElementById('vat-success').classList.remove('d-none');
+        document.getElementById('vat-error').classList.add('d-none');
+    }
+
+    function showError(msg) {
+        document.getElementById('vat-error-msg').textContent = msg;
+        document.getElementById('vat-error').classList.remove('d-none');
+        document.getElementById('vat-success').classList.add('d-none');
+    }
+</script>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

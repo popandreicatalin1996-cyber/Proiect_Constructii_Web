@@ -12,6 +12,7 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizeFolder("/Categories", "AdminPolicy");
     options.Conventions.AuthorizeFolder("/EstimateLines", "AdminPolicy");
     options.Conventions.AuthorizeFolder("/Settings", "AdminPolicy");
+    options.Conventions.AllowAnonymousToPage("/ViesCheck");
 });
 
 // 2. Conectare Baza de Date
@@ -26,6 +27,10 @@ builder.Services.AddDbContext<Proiect_Devize_Web.Data.IdentityContext>(options =
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<Proiect_Devize_Web.Data.IdentityContext>();
+
+// 5. Înregistrare serviciu VIES
+builder.Services.AddHttpClient<Proiect_Devize_Web.Services.ViesService>();
+builder.Services.AddHttpClient();
 
 // 4. Definim AdminPolicy
 builder.Services.AddAuthorization(options =>

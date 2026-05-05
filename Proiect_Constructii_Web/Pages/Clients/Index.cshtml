@@ -1,28 +1,21 @@
 ﻿@page
 @model Proiect_Devize_Web.Pages.Clients.IndexModel
-
 @{
     ViewData["Title"] = "Clienți";
 }
 
 <h1 class="text-primary">Listă Clienți</h1>
-
 <p>
     <a asp-page="Create" class="btn btn-primary">Adaugă Client Nou</a>
 </p>
 
-<table class="table table-hover">
-    <thead class="table-light">
+<table class="table table-hover align-middle">
+    <thead class="table-dark">
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Client[0].FullName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Client[0].Email)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Client[0].Phone)
-            </th>
+            <th>Nume Complet / Firmă</th>
+            <th>Email</th>
+            <th>Telefon</th>
+            <th>TVA</th>
             <th>Acțiuni</th>
         </tr>
     </thead>
@@ -31,18 +24,33 @@
         {
             <tr>
                 <td>
-                    @Html.DisplayFor(modelItem => item.FullName)
+                    @if (!string.IsNullOrEmpty(item.CompanyName))
+                    {
+                        <span class="fw-bold">@item.CompanyName</span>
+                        <br />
+                        <small class="text-muted">@item.FullName</small>
+                    }
+                    else
+                    {
+                        <span>@item.FullName</span>
+                    }
+                </td>
+                <td>@item.Email</td>
+                <td>@item.Phone</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.VATStatus))
+                    {
+                        <span class="badge @(item.VATStatus == "Valid" ? "bg-success" : "bg-danger")">
+                            @item.VATNumber
+                        </span>
+                    }
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.Email)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Phone)
-                </td>
-                <td>
-                    <a asp-page="./Edit" asp-route-id="@item.ID" class="btn btn-sm btn-outline-secondary">Edit</a>
-                    <a asp-page="./Details" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info">Detalii</a>
-                    <a asp-page="./Delete" asp-route-id="@item.ID" class="btn btn-sm btn-outline-danger">Șterge</a>
+                    <div class="btn-group btn-group-sm">
+                        <a asp-page="./Edit" asp-route-id="@item.ID" class="btn btn-outline-secondary">Edit</a>
+                        <a asp-page="./Details" asp-route-id="@item.ID" class="btn btn-outline-info">Detalii</a>
+                        <a asp-page="./Delete" asp-route-id="@item.ID" class="btn btn-outline-danger">Șterge</a>
+                    </div>
                 </td>
             </tr>
         }
